@@ -13,7 +13,7 @@ import platform
 import sys
 
 
-def test_platform():
+def check_platform():
     """Verify we're running on macOS"""
     print("=" * 50)
     print("Platform Information")
@@ -30,7 +30,7 @@ def test_platform():
     return True
 
 
-def test_import():
+def check_import():
     """Test basic import of pyorbbecsdk"""
     print("=" * 50)
     print("Import Test")
@@ -54,7 +54,7 @@ def test_import():
         return False
 
 
-def test_module_attributes():
+def check_module_attributes():
     """Test that expected module attributes exist"""
     print()
     print("=" * 50)
@@ -93,7 +93,7 @@ def test_module_attributes():
         return False
 
 
-def test_library_loading():
+def check_library_loading():
     """Test that native libraries are loaded correctly"""
     print()
     print("=" * 50)
@@ -132,10 +132,10 @@ def main():
     results = []
 
     # Run tests
-    results.append(("Platform", test_platform()))
-    results.append(("Import", test_import()))
-    results.append(("Attributes", test_module_attributes()))
-    results.append(("Library Loading", test_library_loading()))
+    results.append(("Platform", check_platform()))
+    results.append(("Import", check_import()))
+    results.append(("Attributes", check_module_attributes()))
+    results.append(("Library Loading", check_library_loading()))
 
     # Summary
     print()
@@ -159,6 +159,13 @@ def main():
     else:
         print(f"\n✗ {total - passed} test(s) failed")
         return 1
+
+
+def test_basic_import():
+    # Only the standalone macOS diagnostic requires a particular OS.
+    assert check_import()
+    assert check_module_attributes()
+    assert check_library_loading()
 
 
 if __name__ == "__main__":

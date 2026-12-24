@@ -1,5 +1,7 @@
 import unittest
 
+import pytest
+
 from pyorbbecsdk import Context, DeviceList, OBLogLevel
 
 
@@ -24,6 +26,8 @@ class ContextTest(unittest.TestCase):
     def tearDown(self) -> None:
         self.context = None
 
+    @pytest.mark.hardware
+    @pytest.mark.usefixtures("device")
     def test_get_device_list(self):
         device_list = self.context.query_devices()
         self.assertIsNotNone(device_list)

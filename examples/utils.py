@@ -72,28 +72,18 @@ def uyvy_to_bgr(frame: np.ndarray, width: int, height: int) -> np.ndarray:
 
 
 def i420_to_bgr(frame: np.ndarray, width: int, height: int) -> np.ndarray:
-    y = frame[0:height, :]
-    u = frame[height : height + height // 4].reshape(height // 2, width // 2)
-    v = frame[height + height // 4 :].reshape(height // 2, width // 2)
-    yuv_image = cv2.merge([y, u, v])
-    bgr_image = cv2.cvtColor(yuv_image, cv2.COLOR_YUV2BGR_I420)
-    return bgr_image
+    yuv_image = frame.reshape((height + height // 2, width))
+    return cv2.cvtColor(yuv_image, cv2.COLOR_YUV2BGR_I420)
 
 
 def nv21_to_bgr(frame: np.ndarray, width: int, height: int) -> np.ndarray:
-    y = frame[0:height, :]
-    uv = frame[height : height + height // 2].reshape(height // 2, width)
-    yuv_image = cv2.merge([y, uv])
-    bgr_image = cv2.cvtColor(yuv_image, cv2.COLOR_YUV2BGR_NV21)
-    return bgr_image
+    yuv_image = frame.reshape((height + height // 2, width))
+    return cv2.cvtColor(yuv_image, cv2.COLOR_YUV2BGR_NV21)
 
 
 def nv12_to_bgr(frame: np.ndarray, width: int, height: int) -> np.ndarray:
-    y = frame[0:height, :]
-    uv = frame[height : height + height // 2].reshape(height // 2, width)
-    yuv_image = cv2.merge([y, uv])
-    bgr_image = cv2.cvtColor(yuv_image, cv2.COLOR_YUV2BGR_NV12)
-    return bgr_image
+    yuv_image = frame.reshape((height + height // 2, width))
+    return cv2.cvtColor(yuv_image, cv2.COLOR_YUV2BGR_NV12)
 
 
 def determine_convert_format(frame: VideoFrame):

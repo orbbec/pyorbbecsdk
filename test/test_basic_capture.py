@@ -14,7 +14,7 @@ import sys
 import time
 
 
-def test_pipeline_creation():
+def check_pipeline_creation():
     """Test creating a Pipeline object"""
     print("=" * 50)
     print("Pipeline Creation Test")
@@ -36,7 +36,7 @@ def test_pipeline_creation():
         return None, None
 
 
-def test_config_creation(ctx, pipeline):
+def check_config_creation(ctx, pipeline):
     """Test creating and configuring a Config object"""
     print()
     print("=" * 50)
@@ -77,7 +77,7 @@ def test_config_creation(ctx, pipeline):
         return None
 
 
-def test_pipeline_start(ctx, pipeline, config):
+def check_pipeline_start(ctx, pipeline, config):
     """Test starting the pipeline"""
     print()
     print("=" * 50)
@@ -101,7 +101,7 @@ def test_pipeline_start(ctx, pipeline, config):
         return False
 
 
-def test_frame_capture(pipeline, duration=3):
+def check_frame_capture(pipeline, duration=3):
     """Test capturing frames"""
     print()
     print("=" * 50)
@@ -154,7 +154,7 @@ def test_frame_capture(pipeline, duration=3):
         return False
 
 
-def test_pipeline_stop(pipeline):
+def check_pipeline_stop(pipeline):
     """Test stopping the pipeline"""
     print()
     print("=" * 50)
@@ -174,7 +174,7 @@ def test_pipeline_stop(pipeline):
         return False
 
 
-def test_cleanup(ctx, pipeline):
+def check_cleanup(ctx, pipeline):
     """Test proper cleanup"""
     print()
     print("=" * 50)
@@ -204,29 +204,29 @@ def main():
     results = []
 
     # Test pipeline creation
-    ctx, pipeline = test_pipeline_creation()
+    ctx, pipeline = check_pipeline_creation()
     results.append(("Pipeline Creation", pipeline is not None))
 
     # Test config creation
-    config = test_config_creation(ctx, pipeline)
+    config = check_config_creation(ctx, pipeline)
     results.append(("Configuration", config is not None))
 
     # Test pipeline start
-    start_success = test_pipeline_start(ctx, pipeline, config)
+    start_success = check_pipeline_start(ctx, pipeline, config)
     results.append(("Pipeline Start", start_success))
 
     # Test frame capture
     capture_success = False
     if start_success:
-        capture_success = test_frame_capture(pipeline)
+        capture_success = check_frame_capture(pipeline)
     results.append(("Frame Capture", capture_success))
 
     # Test pipeline stop
-    stop_success = test_pipeline_stop(pipeline)
+    stop_success = check_pipeline_stop(pipeline)
     results.append(("Pipeline Stop", stop_success))
 
     # Test cleanup
-    cleanup_success = test_cleanup(ctx, pipeline)
+    cleanup_success = check_cleanup(ctx, pipeline)
     results.append(("Cleanup", cleanup_success))
 
     # Summary
@@ -256,3 +256,10 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+else:
+    import pytest
+
+    @pytest.mark.hardware
+    @pytest.mark.usefixtures("device")
+    def test_capture():
+        assert main() == 0

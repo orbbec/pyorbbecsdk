@@ -1,8 +1,12 @@
 import unittest
 
+import pytest
+
 from pyorbbecsdk import Context, Pipeline
 
 
+@pytest.mark.hardware
+@pytest.mark.usefixtures("device")
 class PipelineTest(unittest.TestCase):
 
     def setUp(self) -> None:

@@ -14,7 +14,7 @@ import platform
 import sys
 
 
-def test_context_creation():
+def check_context_creation():
     """Test creating a Context object"""
     print("=" * 50)
     print("Context Creation Test")
@@ -33,7 +33,7 @@ def test_context_creation():
         return None
 
 
-def test_device_enumeration(ctx):
+def check_device_enumeration(ctx):
     """Test enumerating connected devices"""
     print()
     print("=" * 50)
@@ -77,7 +77,7 @@ def test_device_enumeration(ctx):
         return False, []
 
 
-def test_device_info(ctx, devices):
+def check_device_info(ctx, devices):
     """Test getting device information"""
     print()
     print("=" * 50)
@@ -113,7 +113,7 @@ def test_device_info(ctx, devices):
         return False
 
 
-def test_sensor_enumeration(ctx, devices):
+def check_sensor_enumeration(ctx, devices):
     """Test enumerating device sensors"""
     print()
     print("=" * 50)
@@ -151,7 +151,7 @@ def test_sensor_enumeration(ctx, devices):
         return False
 
 
-def test_cleanup(ctx):
+def check_cleanup(ctx):
     """Test proper cleanup"""
     print()
     print("=" * 50)
@@ -179,23 +179,23 @@ def main():
     results = []
 
     # Test context creation
-    ctx = test_context_creation()
+    ctx = check_context_creation()
     results.append(("Context Creation", ctx is not None))
 
     # Test device enumeration
-    enum_success, devices = test_device_enumeration(ctx)
+    enum_success, devices = check_device_enumeration(ctx)
     results.append(("Device Enumeration", enum_success))
 
     # Test device info
-    info_success = test_device_info(ctx, devices)
+    info_success = check_device_info(ctx, devices)
     results.append(("Device Information", info_success))
 
     # Test sensor enumeration
-    sensor_success = test_sensor_enumeration(ctx, devices)
+    sensor_success = check_sensor_enumeration(ctx, devices)
     results.append(("Sensor Enumeration", sensor_success))
 
     # Test cleanup
-    cleanup_success = test_cleanup(ctx)
+    cleanup_success = check_cleanup(ctx)
     results.append(("Cleanup", cleanup_success))
 
     # Summary
@@ -220,6 +220,11 @@ def main():
     else:
         print(f"\n✗ {total - passed} test(s) failed")
         return 1
+
+
+def test_device_enumeration():
+    # The standalone steps pass the context and devices to each other.
+    assert main() == 0
 
 
 if __name__ == "__main__":

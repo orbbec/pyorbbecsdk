@@ -1,8 +1,12 @@
 import unittest
 
+import pytest
+
 from pyorbbecsdk import Context, OBPermissionType, OBPropertyID
 
 
+@pytest.mark.hardware
+@pytest.mark.usefixtures("device")
 class DeviceTest(unittest.TestCase):
     def setUp(self) -> None:
         self.context = Context()

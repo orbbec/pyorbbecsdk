@@ -175,13 +175,11 @@ def resize_to_fit(img: np.ndarray, target_w: int, target_h: int) -> np.ndarray:
     """
     h, w = img.shape[:2]
     scale = min(target_w / w, target_h / h)
-    nw, nh = int(w * scale), int(h * scale)
+    nw, nh = max(1, int(w * scale)), max(1, int(h * scale))
     resized = cv2.resize(img, (nw, nh))
-    if img.ndim == 2:
-        canvas = np.zeros((target_h, target_w), dtype=img.dtype)
-    else:
-        c = img.shape[2]
-        canvas = np.zeros((target_h, target_w, c), dtype=img.dtype)
+    # OpenCV drops the last axis of a (height, width, 1) input.
+    resized = resized.reshape((nh, nw) + img.shape[2:])
+    canvas = np.zeros((target_h, target_w) + img.shape[2:], dtype=img.dtype)
     dx, dy = (target_w - nw) // 2, (target_h - nh) // 2
     canvas[dy : dy + nh, dx : dx + nw] = resized
     return canvas

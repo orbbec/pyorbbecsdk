@@ -55,7 +55,8 @@ def save_depth_frame(frame: DepthFrame, index):
         os.mkdir(save_image_dir)
     filename = save_image_dir + "/depth_{}x{}_{}_{}.png".format(width, height, index, timestamp)
     params = [cv2.IMWRITE_PNG_COMPRESSION, 0]
-    cv2.imwrite(filename, data, params)
+    if not cv2.imwrite(filename, data, params):
+        raise OSError(f"Failed to save depth image: {filename}")
     print(f"Depth saved: {filename}")
 
 
@@ -73,7 +74,8 @@ def save_color_frame(frame: ColorFrame, index):
     if image is None:
         print("failed to convert frame to image")
         return
-    cv2.imwrite(filename, image)
+    if not cv2.imwrite(filename, image):
+        raise OSError(f"Failed to save color image: {filename}")
     print(f"Color saved: {filename}")
 
 
@@ -110,12 +112,12 @@ def main():
         print("Please connect an Orbbec camera and try again.")
         return
 
-    print("Waiting for sensor to stabilize...")
-    for _ in range(15):
-        pipeline.wait_for_frames(1000)
-
-    frame_index = 0
     try:
+        print("Waiting for sensor to stabilize...")
+        for _ in range(15):
+            pipeline.wait_for_frames(1000)
+
+        frame_index = 0
         while True:
             frames = pipeline.wait_for_frames(1000)
             if frames is None:
